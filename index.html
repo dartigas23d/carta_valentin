@@ -1,0 +1,195 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta by Dickson</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  opacity: 0;
+    }
+    .active {
+        display: flex;
+  opacity: 1;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+    /* Animación al acertar la contraseña */
+@keyframes unlockEffect {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.unlock {
+  animation: unlockEffect 0.8s ease-out forwards;
+}
+/* Corazones flotando */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 3s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 10 Julio 2024 </h3>
+    <h4>💌 Mi  princesa </h4>
+    <p>
+      Querida princesa, felicidades supiste la contraseña hehehe, queria ver si podias adivinarla y aparte decir.
+    </p>
+    <p>
+      A tu lado aprendí lo que es el amor verdadero, y que se demuestra con acciones, con palabras sinceras
+      y con esos pequeños detalles que hacen la diferencia. Gracias por estar siempre conmigo, por darme tu
+      tiempo, tu cariño y tu comprensión.
+    </p>
+    <p>
+      Por eso y por muchas cosas mas quiero preguntarte .
+    </p>
+    <p>
+      ¿QUIERES SER MI VALENTIN?. ♡
+    </p>
+  </div>
+</div>
+<script>
+const correctPassword = '10072024'; 
+const passwordLength = correctPassword.length;
+let input = '';
+
+function enterDigit(digit) {
+  if (input.length < passwordLength) {
+    input += digit;
+  }
+
+  const display = document.getElementById('inputDisplay');
+  display.textContent = input.padEnd(passwordLength, '•');
+
+  if (input.length === passwordLength) {
+    if (input === correctPassword) {
+      document.getElementById('passwordScreen').classList.remove('active');
+
+      const note = document.getElementById('notepadScreen');
+      note.classList.add('active');
+      note.classList.add('unlock');
+      createHearts(); // 💖 corazones flotando
+    } else {
+      alert('Contraseña incorrecta, intenta de nuevo 💔');
+      input = '';
+      display.textContent = '•'.repeat(passwordLength);
+    }
+  }
+}
+  function createHearts() {
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💖';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+    heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+}
+</script>
+<audio id="loveMusic" preload="auto" loop>
+  <source src="music/only.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
